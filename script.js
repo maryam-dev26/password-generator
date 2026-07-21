@@ -1,4 +1,4 @@
-function generatePassword(length, lowercase, upperCase, numbers, symbols) {
+function generatePassword(length, lowerCase, upperCase, numbers, symbols) {
     const lowerCaseChars = 'abcdefghijklmnopqrstuvwxyz'
     const upperCaseChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
     const numbersChars  = '0123456789'
@@ -6,7 +6,7 @@ function generatePassword(length, lowercase, upperCase, numbers, symbols) {
 
     let allowChars = ''
     let password = ''
-    allowChars += lowercase ? lowerCaseChars : ''
+    allowChars += lowerCase ? lowerCaseChars : ''
     allowChars += upperCase ? upperCaseChars : ''
     allowChars += numbers ? numbersChars : ''
     allowChars += symbols ? symbolsChars : ''
@@ -15,4 +15,19 @@ function generatePassword(length, lowercase, upperCase, numbers, symbols) {
         return `At least 1 must be password length`
     }
 
+    for(let index = 0; index < length; index++) {
+        const randomIndex = Math.floor(Math.random() * allowChars.length)
+        password+= allowChars[randomIndex]
+    }
+    return password
+
 }
+
+const length = 10
+const lowerCase = true
+const upperCase = true
+const numbers = true
+const symbols = true
+
+const password = generatePassword(length, lowerCase, upperCase, numbers, symbols) 
+    console.log(`generate our password: ${password}`);
